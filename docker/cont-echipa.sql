@@ -1,0 +1,9 @@
+-- Contul echipei, creat de administrator (Lucrarea 1, caseta "Pentru administrator").
+-- Se ruleaza conectat ca SYSTEM (sau SYS) la serviciul XEPDB1.
+CREATE USER bib_6403_1 IDENTIFIED BY "Bib6403_1"
+  DEFAULT TABLESPACE users QUOTA 200M ON users;
+
+GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE,
+      CREATE PROCEDURE, CREATE TRIGGER, CREATE SYNONYM, CREATE MATERIALIZED VIEW
+  TO bib_6403_1;
+GRANT SELECT_CATALOG_ROLE TO bib_6403_1;

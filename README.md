@@ -19,6 +19,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | Etapa | Lucrarea | Lecția | Stare |
 |----|----|----|----|
 | `etapa-00` | Despre acest îndrumar | [00-introducere](docs/00-introducere.md) | publicată |
+| `etapa-01` | Mediul de lucru: conectarea la baza de date | [01-mediul-de-lucru](docs/01-mediul-de-lucru.md) | publicată |
 
 ## Ce trebuie instalat
 
