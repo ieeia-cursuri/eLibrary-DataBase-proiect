@@ -9,7 +9,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrum
 - [x] `etapa-01` – Mediul de lucru: Oracle XE (instalat sau în Docker), SQL Developer, SQL\*Plus
 - [x] `etapa-02` – Proiectarea bazei de date BIBLIOTECA
 - [x] `etapa-03` – Crearea tabelelor și a constrângerilor: `sql/lab_Anexa_A_schema.sql`
-- [ ] `etapa-04` – Popularea bazei de date: `sql/lab_Anexa_B_date.sql`
+- [x] `etapa-04` – Popularea bazei de date: `sql/lab_Anexa_B_date.sql`
 - [ ] `etapa-05` – Interogări pe o singură tabelă
 - [ ] `etapa-06` – Joncțiuni
 - [ ] `etapa-07` – Gruparea datelor și rapoarte statistice
@@ -38,3 +38,4 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrum
 ## Corecturi și completări față de îndrumarul original
 
 - **Datele de lucru (Anexa B):** fișierul `lab_Anexa_B_date.sql` distribuit cu îndrumarul nu a fost disponibil. Partea tipărită în Anexa B (domenii, edituri, autori, cărți, exemplare, categorii, cititori, bibliotecari, rezervări, primele împrumuturi) este copiată exact. Cele 188 de împrumuturi și 34 de penalități au fost **reconstruite** cu `scripts/date/genereaza-imprumuturi.mjs` (determinist), astfel încât rezultatele afișate în lucrări și în Anexa C să fie reproduse.
+- **Soluția 4.12 (Anexa C):** `INSERT ALL` cu două ramuri pe tabela `domenii` eșuează cu `ORA-00001`, pentru că valoarea de identitate se generează o singură dată pentru fiecare linie a subinterogării. Soluția explică eroarea și dă varianta corectă cu `INSERT ... SELECT ... UNION ALL` (găsită de testele care rulează soluțiile).
