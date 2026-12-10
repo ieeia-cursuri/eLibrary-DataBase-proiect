@@ -1,0 +1,9 @@
+# fisiere de lucru ale autorului (extrase din modelul Word), nu fac parte din proiect
+.lucru/
+# fisiere temporare Word (cand documentul este deschis)
+~$*.docx
+# editoare si sistem
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

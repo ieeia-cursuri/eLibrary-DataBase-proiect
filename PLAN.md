@@ -1,0 +1,40 @@
+# Planul proiectului eLibrary DB (Baze de date și SQL – aplicația BIBLIOTECA)
+
+Sursa conținutului: îndrumarul `model/eLibrary-DataBase-proiect.docx` (Ediția 2026): Despre acest îndrumar + 12 lucrări + Probleme de sinteză + anexele A (schema), B (datele de lucru), C (soluțiile).
+Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrumar”, iar `etapa-13` sunt „Problemele de sinteză”.
+
+## Etapele
+
+- [x] `etapa-00` – Despre acest îndrumar: scheletul repo-ului, generatorul Word, rulatorul de teste
+- [ ] `etapa-01` – Mediul de lucru: Oracle XE (instalat sau în Docker), SQL Developer, SQL\*Plus
+- [ ] `etapa-02` – Proiectarea bazei de date BIBLIOTECA
+- [ ] `etapa-03` – Crearea tabelelor și a constrângerilor: `sql/lab_Anexa_A_schema.sql`
+- [ ] `etapa-04` – Popularea bazei de date: `sql/lab_Anexa_B_date.sql`
+- [ ] `etapa-05` – Interogări pe o singură tabelă
+- [ ] `etapa-06` – Joncțiuni
+- [ ] `etapa-07` – Gruparea datelor și rapoarte statistice
+- [ ] `etapa-08` – Subinterogări, expresii WITH și funcții analitice
+- [ ] `etapa-09` – Modificarea datelor și tranzacții
+- [ ] `etapa-10` – Vederi, indecși și drepturi de acces
+- [ ] `etapa-11` – PL/SQL: blocuri, funcții și proceduri
+- [ ] `etapa-12` – Triggere, pachete și proiectul final
+- [ ] `etapa-13` – Probleme de sinteză
+
+## Decizii (2026-12-10)
+
+1. **Numele repo-ului:** `ieeia-cursuri/eLibrary-DataBase-proiect`, ca folderul local în care titularul a pus modelul. Proiectul pereche, aplicația desktop, este `ieeia-cursuri/eLibrary-Aplicatie-proiect`.
+2. **Serverul:** îndrumarul folosește Oracle XE 21c instalat pe Windows (port 1521). Proiectul adaugă varianta Docker cu imaginea `gvenzl/oracle-xe:21-slim` (aceeași versiune, 21c XE, cu `XEPDB1`), fără instalare. Portul publicat implicit este **1522**, ca să nu intre în conflict cu un Oracle XE instalat local (listener-ul acestuia ocupă 1521). Imaginea recomandă `gvenzl/oracle-free` (23ai), dar păstrăm 21c XE, ca rezultatele să coincidă cu îndrumarul.
+3. **Contul echipei** este cel din îndrumar: `bib_6403_1` / `Bib6403_1`, cu drepturile din caseta „Pentru administrator” (Lucrarea 1). Parola rămâne în repo, doar pentru laboratorul local.
+4. **Structura codului ca în îndrumar:** `sql/` în rădăcină, cu numele de fișiere din îndrumar (`lab_Anexa_B_date.sql`, `L05_select.sql`...), **nu** sub `src/`. Este o abatere de la regula comună: studentul își compară fișierele 1:1 cu ale îndrumarului.
+5. **Lecțiile** păstrează conținutul îndrumarului, rearanjat după structura comună: obiectiv, ce trebuie să știi, noțiuni cu Teorie / În proiect / Rezultat, capcane, Testează, Lucrează singur (exercițiile, pe niveluri), Verificați-vă înțelegerea (răspunsurile din Anexa C, în `<details>`), Ce s-a schimbat.
+6. **Soluțiile (Anexa C)** sunt în `solutii/NN-*.md`, în același tag cu lucrarea. Interogările din soluții sunt și în `solutii/sql/LNN_solutii.sql`, rulate de teste, ca să fie verificate pe datele de lucru. În Word, soluțiile apar ca anexă.
+7. **Ritmul:** toate etapele se fac cap-coadă: commit, tag, push și release la fiecare etapă, fără oprire pentru confirmare. Titularul verifică la final.
+8. **Word:** pandoc cu `--reference-doc` = o copie a modelului, completată cu stilurile din `scripts/stiluri-extra.xml`, plus filtrul Lua `scripts/word.lua` (pagina de gardă a modelului, cuprinsul, casetele colorate, codul SQL colorat ca în model). Fără Python.
+9. **Casetele din lecții** folosesc sintaxa GitHub. Tipul casetei din model îl dă titlul îngroșat de pe primul rând: `[!IMPORTANT]` = Obiectivele lucrării, `[!NOTE]` = Observație (sau **Înainte de a începe**, **Pentru administrator**), `[!TIP]` = Sfat (sau **Bune practici**), `[!WARNING]` = Atenție.
+10. **Testele** sunt blocuri PL/SQL cu o procedură locală `verifica(conditie, mesaj)`, rulate cu SQL\*Plus în containerul separat `elib-test` (fără port, fără volum). Ordinea: Anexa A, Anexa B, `sql/LNN_*.sql` — de două ori —, apoi `solutii/sql/` și `tests/`. Un fișier eșuează la orice `ORA-`, `SP2-` sau obiect compilat cu erori.
+11. **SQL\*Plus și comentariile:** în SQL Developer, `...); -- 1` este corect, dar SQL\*Plus nu recunoaște `;` urmat de comentariu pe același rând. Fișierele din îndrumar rămân neschimbate; rulatorul (`tests/sqlplus.sh`) și scriptul de inițializare Docker elimină comentariul de la final de rând înainte de rulare.
+12. **Scripturile lucrărilor (`sql/LNN_*.sql`)** lasă datele de lucru neschimbate: modificările demonstrative se încheie cu `ROLLBACK`, obiectele de experiment se șterg. Obiectele care fac parte din baza finală (vederi, indecși, funcții, proceduri, triggere, pachetul) se creează cu `CREATE OR REPLACE` sau după ștergerea celor existente, ca scriptul să poată fi rulat din nou.
+
+## Corecturi și completări față de îndrumarul original
+
+- **Datele de lucru (Anexa B):** fișierul `lab_Anexa_B_date.sql` distribuit cu îndrumarul nu a fost disponibil. Partea tipărită în Anexa B (domenii, edituri, autori, cărți, exemplare, categorii, cititori, bibliotecari, rezervări, primele împrumuturi) este copiată exact. Cele 188 de împrumuturi și 34 de penalități au fost **reconstruite** cu `scripts/date/genereaza-imprumuturi.mjs` (determinist), astfel încât rezultatele afișate în lucrări și în Anexa C să fie reproduse.

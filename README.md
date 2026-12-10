@@ -1,0 +1,72 @@
+# Baze de date și SQL – aplicația BIBLIOTECA
+
+**Îndrumar de laborator în 12 lucrări, cu exerciții și soluții.**
+Baza de date a unei biblioteci universitare (cărți, exemplare, cititori, împrumuturi, rezervări, penalități), construită pas cu pas în **Oracle Database 21c XE**, cu SQL și PL/SQL.
+
+Fiecare lucrare are o etapă, adică un tag `etapa-NN`. Un tag conține proiectul exact în starea de la sfârșitul lucrării. Pentru fiecare etapă găsești:
+
+- **lecția**, cu teoria și partea practică puse în paralel (`docs/NN-*.md`);
+- **scripturile**: schema și datele de lucru (anexele A și B), exemplele lucrării (`sql/LNN_*.sql`);
+- **soluțiile exercițiilor** (`solutii/NN-*.md`, interogările și în `solutii/sql/`);
+- **testele** automate ale etapei;
+- **documentul Word** al îndrumarului, atașat release-ului.
+
+Aplicația desktop care folosește această bază de date: [eLibrary-Aplicatie-proiect](https://github.com/ieeia-cursuri/eLibrary-Aplicatie-proiect).
+Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
+
+## Cuprinsul etapelor
+
+| Etapa | Lucrarea | Lecția | Stare |
+|----|----|----|----|
+| `etapa-00` | Despre acest îndrumar | [00-introducere](docs/00-introducere.md) | publicată |
+
+## Ce trebuie instalat
+
+| Program | Pentru ce | Când |
+|----|----|----|
+| [Oracle SQL Developer](https://www.oracle.com/database/sqldeveloper/technologies/download/) | editorul SQL | Lucrarea 1 |
+| Oracle Database 21c XE **sau** [Docker Desktop](https://www.docker.com/products/docker-desktop/) | serverul (Docker este necesar și pentru testele automate) | Lucrarea 1 |
+| [Git](https://git-scm.com/downloads) | descărcarea etapelor | opțional |
+| [pandoc](https://pandoc.org/installing.html) | doar pentru a regenera documentul Word | opțional |
+
+## Cum folosești o etapă
+
+```powershell
+git clone https://github.com/ieeia-cursuri/eLibrary-DataBase-proiect
+cd eLibrary-DataBase-proiect
+git switch --detach etapa-00          # proiectul la sfarsitul etapei alese
+```
+
+Fără Git: pagina [Releases](https://github.com/ieeia-cursuri/eLibrary-DataBase-proiect/releases) → etapa dorită → *Source code (zip)* și documentul Word.
+
+Vrei să rezolvi singur lucrarea următoare și să compari apoi cu soluția?
+
+```powershell
+git switch -c incercarea-mea etapa-00   # pornesti de la etapa 0
+git diff etapa-01                       # la final, compari cu solutia
+```
+
+## Testele
+
+Au nevoie de Docker pornit. Pornesc un server Oracle XE separat (containerul `elib-test`), construiesc baza din `sql/` de două ori, rulează soluțiile și testele, apoi șterg containerul:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/ruleaza.ps1
+```
+
+Pe Linux/macOS: `bash tests/ruleaza.sh`. Prima rulare descarcă imaginea `gvenzl/oracle-xe:21-slim` (aproximativ 2,5 GB).
+
+## Documentul Word
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/genereaza-word.ps1
+```
+
+Rezultatul este `word/eLibrary-DataBase-proiect.docx`, cu stilurile modelului din `model/`. Nu se editează de mână.
+
+## Probleme frecvente
+
+| Simptom | Cauza și rezolvarea |
+|----|----|
+| `Nu pot porni containerul de test` | Docker Desktop nu este pornit. Pornește-l și așteaptă până apare *Engine running*. |
+| testele se opresc la `docker compose up` după un timp lung | prima rulare descarcă imaginea Oracle (2,5 GB); rulează din nou după descărcare |

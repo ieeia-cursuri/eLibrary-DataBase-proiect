@@ -1,0 +1,18 @@
+# Server Oracle separat, folosit DOAR de teste (containerul elib-test).
+# Nu publica niciun port si nu are volum: la fiecare rulare a testelor baza
+# porneste goala, iar baza voastra de lucru (elib-db) nu este atinsa.
+services:
+  db:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: elib-test
+    environment:
+      ORACLE_PASSWORD: oracle
+    volumes:
+      - ..:/proiect:ro                                    # tot proiectul, doar pentru citire
+      - ./initdb:/container-entrypoint-initdb.d:ro        # creeaza contul echipei
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 5s
+      timeout: 10s
+      retries: 60
+      start_period: 20s
