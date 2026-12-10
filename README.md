@@ -27,6 +27,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-06` | Joncțiuni: interogări pe mai multe tabele | [06-jonctiuni](docs/06-jonctiuni.md) | publicată |
 | `etapa-07` | Gruparea datelor și rapoarte statistice | [07-grupare-rapoarte](docs/07-grupare-rapoarte.md) | publicată |
 | `etapa-08` | Subinterogări, expresii WITH și funcții analitice | [08-subinterogari-analitice](docs/08-subinterogari-analitice.md) | publicată |
+| `etapa-09` | Modificarea datelor și tranzacții | [09-modificari-tranzactii](docs/09-modificari-tranzactii.md) | publicată |
 
 ## Ce trebuie instalat
 
