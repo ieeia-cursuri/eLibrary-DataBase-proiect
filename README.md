@@ -24,6 +24,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-03` | Crearea tabelelor și a constrângerilor | [03-tabele-constrangeri](docs/03-tabele-constrangeri.md) | publicată |
 | `etapa-04` | Popularea bazei de date | [04-popularea-bazei](docs/04-popularea-bazei.md) | publicată |
 | `etapa-05` | Interogări pe o singură tabelă | [05-interogari-o-tabela](docs/05-interogari-o-tabela.md) | publicată |
+| `etapa-06` | Joncțiuni: interogări pe mai multe tabele | [06-jonctiuni](docs/06-jonctiuni.md) | publicată |
 
 ## Ce trebuie instalat
 

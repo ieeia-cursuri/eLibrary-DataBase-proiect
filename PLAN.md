@@ -11,7 +11,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrum
 - [x] `etapa-03` – Crearea tabelelor și a constrângerilor: `sql/lab_Anexa_A_schema.sql`
 - [x] `etapa-04` – Popularea bazei de date: `sql/lab_Anexa_B_date.sql`
 - [x] `etapa-05` – Interogări pe o singură tabelă
-- [ ] `etapa-06` – Joncțiuni
+- [x] `etapa-06` – Joncțiuni
 - [ ] `etapa-07` – Gruparea datelor și rapoarte statistice
 - [ ] `etapa-08` – Subinterogări, expresii WITH și funcții analitice
 - [ ] `etapa-09` – Modificarea datelor și tranzacții
@@ -40,3 +40,4 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrum
 - **Datele de lucru (Anexa B):** fișierul `lab_Anexa_B_date.sql` distribuit cu îndrumarul nu a fost disponibil. Partea tipărită în Anexa B (domenii, edituri, autori, cărți, exemplare, categorii, cititori, bibliotecari, rezervări, primele împrumuturi) este copiată exact. Cele 188 de împrumuturi și 34 de penalități au fost **reconstruite** cu `scripts/date/genereaza-imprumuturi.mjs` (determinist), astfel încât rezultatele afișate în lucrări și în Anexa C să fie reproduse.
 - **Soluția 4.12 (Anexa C):** `INSERT ALL` cu două ramuri pe tabela `domenii` eșuează cu `ORA-00001`, pentru că valoarea de identitate se generează o singură dată pentru fiecare linie a subinterogării. Soluția explică eroarea și dă varianta corectă cu `INSERT ... SELECT ... UNION ALL` (găsită de testele care rulează soluțiile).
 - **Exemplul 5.2.5:** cu datele reconstruite, luna martie 2026 are 15 împrumuturi (pk 106–120), nu 12 cum arăta tabelul din îndrumar. Lecția afișează rezultatul real; la fel se procedează în toate lecțiile pentru rezultatele care depind de împrumuturile reconstruite.
+- **Soluția 6.21 (Anexa C):** în îndrumar, aliasul `rol` apare doar în prima ramură a unei reuniuni cu trei ramuri, iar Oracle 21c respinge `ORDER BY ... rol` cu `ORA-00904`. Soluția are aliasul în fiecare ramură și explică eroarea.
