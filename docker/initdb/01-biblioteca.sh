@@ -4,11 +4,12 @@
 set -e
 export NLS_LANG=.AL32UTF8   # diacriticele din scripturi ajung corect in baza
 
-# 1. contul echipei, in baza conectabila XEPDB1 (ca administrator)
+# 1. contul echipei si contul echipei vecine (Lucrarea 10), in baza conectabila XEPDB1 (ca administrator)
 sqlplus -s / as sysdba <<SQL
 WHENEVER SQLERROR EXIT FAILURE
 ALTER SESSION SET CONTAINER = XEPDB1;
 @/docker/cont-echipa.sql
+@/docker/cont-vecin.sql
 SQL
 
 # 2. schema si datele, in contul echipei. SQL*Plus nu recunoaste ";" urmat de un

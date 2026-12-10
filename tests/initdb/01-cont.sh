@@ -1,6 +1,7 @@
 #!/bin/bash
 # Creeaza contul echipei in baza XEPDB1 a containerului de test
-# (aceleasi comenzi ca in caseta "Pentru administrator" din lucrarea 1).
+# (aceleasi comenzi ca in caseta "Pentru administrator" din lucrarea 1)
+# si contul echipei vecine bib_6403_2 (docker/cont-vecin.sql, Lucrarea 10).
 set -e
 sqlplus -s / as sysdba <<'SQL'
 WHENEVER SQLERROR EXIT FAILURE
@@ -11,4 +12,10 @@ GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE,
       CREATE PROCEDURE, CREATE TRIGGER, CREATE SYNONYM, CREATE MATERIALIZED VIEW
   TO bib_6403_1;
 GRANT SELECT_CATALOG_ROLE TO bib_6403_1;
+CREATE USER bib_6403_2 IDENTIFIED BY "Bib6403_2"
+  DEFAULT TABLESPACE users QUOTA 200M ON users;
+GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE,
+      CREATE PROCEDURE, CREATE TRIGGER, CREATE SYNONYM, CREATE MATERIALIZED VIEW
+  TO bib_6403_2;
+GRANT SELECT_CATALOG_ROLE TO bib_6403_2;
 SQL

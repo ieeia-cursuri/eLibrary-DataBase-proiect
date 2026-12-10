@@ -22,6 +22,8 @@ if [ "$1" = "--asteapta" ]; then
 fi
 
 f="/proiect/$1"
+# fisierele *_vecin.sql se ruleaza in contul echipei vecine (Lucrarea 10)
+case "$1" in *_vecin.sql) CONT='bib_6403_2/Bib6403_2@//localhost/XEPDB1' ;; esac
 [ -f "$f" ] || { echo "Nu exista fisierul $1"; exit 1; }
 # SQL*Plus nu recunoaste ";" urmat de un comentariu pe acelasi rand
 # ("...); -- 1"): comentariul de la final de rand se elimina inainte de rulare.

@@ -28,6 +28,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-07` | Gruparea datelor și rapoarte statistice | [07-grupare-rapoarte](docs/07-grupare-rapoarte.md) | publicată |
 | `etapa-08` | Subinterogări, expresii WITH și funcții analitice | [08-subinterogari-analitice](docs/08-subinterogari-analitice.md) | publicată |
 | `etapa-09` | Modificarea datelor și tranzacții | [09-modificari-tranzactii](docs/09-modificari-tranzactii.md) | publicată |
+| `etapa-10` | Vederi, indecși și drepturi de acces | [10-vederi-indecsi-drepturi](docs/10-vederi-indecsi-drepturi.md) | publicată |
 
 ## Ce trebuie instalat
 

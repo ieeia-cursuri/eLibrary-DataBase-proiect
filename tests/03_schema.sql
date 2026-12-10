@@ -27,9 +27,10 @@ BEGIN
                         'CATEGORII_CITITORI', 'CITITORI', 'BIBLIOTECARI', 'IMPRUMUTURI', 'REZERVARI', 'PENALITATI');
   verifica(v_nr = 12, 'trebuie sa existe cele 12 tabele ale bazei BIBLIOTECA (sunt ' || v_nr || ')');
 
-  -- constrangerile (in afara de NOT NULL) au nume explicite, nu SYS_C...
+  -- cheile (P, U, R) au nume explicite, nu SYS_C... (NOT NULL si WITH CHECK OPTION
+  -- din Lucrarea 10, de tip V, pot avea nume generate)
   SELECT COUNT(*) INTO v_nr FROM user_constraints
-  WHERE  constraint_name LIKE 'SYS\_C%' ESCAPE '\' AND constraint_type <> 'C';
+  WHERE  constraint_name LIKE 'SYS\_C%' ESCAPE '\' AND constraint_type IN ('P', 'U', 'R');
   verifica(v_nr = 0, 'cheile si constrangerile UNIQUE trebuie sa aiba nume explicite');
 
   SELECT COUNT(*) INTO v_nr FROM user_constraints WHERE constraint_type = 'R';
