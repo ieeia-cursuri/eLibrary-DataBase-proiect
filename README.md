@@ -21,6 +21,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-00` | Despre acest îndrumar | [00-introducere](docs/00-introducere.md) | publicată |
 | `etapa-01` | Mediul de lucru: conectarea la baza de date | [01-mediul-de-lucru](docs/01-mediul-de-lucru.md) | publicată |
 | `etapa-02` | Proiectarea bazei de date BIBLIOTECA | [02-proiectarea-bazei](docs/02-proiectarea-bazei.md) | publicată |
+| `etapa-03` | Crearea tabelelor și a constrângerilor | [03-tabele-constrangeri](docs/03-tabele-constrangeri.md) | publicată |
 
 ## Ce trebuie instalat
 

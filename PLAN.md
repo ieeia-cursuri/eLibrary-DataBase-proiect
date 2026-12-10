@@ -8,7 +8,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrum
 - [x] `etapa-00` – Despre acest îndrumar: scheletul repo-ului, generatorul Word, rulatorul de teste
 - [x] `etapa-01` – Mediul de lucru: Oracle XE (instalat sau în Docker), SQL Developer, SQL\*Plus
 - [x] `etapa-02` – Proiectarea bazei de date BIBLIOTECA
-- [ ] `etapa-03` – Crearea tabelelor și a constrângerilor: `sql/lab_Anexa_A_schema.sql`
+- [x] `etapa-03` – Crearea tabelelor și a constrângerilor: `sql/lab_Anexa_A_schema.sql`
 - [ ] `etapa-04` – Popularea bazei de date: `sql/lab_Anexa_B_date.sql`
 - [ ] `etapa-05` – Interogări pe o singură tabelă
 - [ ] `etapa-06` – Joncțiuni
