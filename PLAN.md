@@ -16,7 +16,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrum
 - [x] `etapa-08` – Subinterogări, expresii WITH și funcții analitice
 - [x] `etapa-09` – Modificarea datelor și tranzacții
 - [x] `etapa-10` – Vederi, indecși și drepturi de acces
-- [ ] `etapa-11` – PL/SQL: blocuri, funcții și proceduri
+- [x] `etapa-11` – PL/SQL: blocuri, funcții și proceduri
 - [ ] `etapa-12` – Triggere, pachete și proiectul final
 - [ ] `etapa-13` – Probleme de sinteză
 
