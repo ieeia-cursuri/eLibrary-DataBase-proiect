@@ -27,10 +27,12 @@ BEGIN
                         'CATEGORII_CITITORI', 'CITITORI', 'BIBLIOTECARI', 'IMPRUMUTURI', 'REZERVARI', 'PENALITATI');
   verifica(v_nr = 12, 'trebuie sa existe cele 12 tabele ale bazei BIBLIOTECA (sunt ' || v_nr || ')');
 
-  -- cheile (P, U, R) au nume explicite, nu SYS_C... (NOT NULL si WITH CHECK OPTION
-  -- din Lucrarea 10, de tip V, pot avea nume generate)
+  -- cheile (P, U, R) ale celor 12 tabele au nume explicite, nu SYS_C... (NOT NULL,
+  -- vederile WITH CHECK OPTION din Lucrarea 10 si jurnalul din Lucrarea 12 pot avea nume generate)
   SELECT COUNT(*) INTO v_nr FROM user_constraints
-  WHERE  constraint_name LIKE 'SYS\_C%' ESCAPE '\' AND constraint_type IN ('P', 'U', 'R');
+  WHERE  constraint_name LIKE 'SYS\_C%' ESCAPE '\' AND constraint_type IN ('P', 'U', 'R')
+  AND    table_name IN ('DOMENII', 'EDITURI', 'AUTORI', 'CARTI', 'CARTI_AUTORI', 'EXEMPLARE',
+                        'CATEGORII_CITITORI', 'CITITORI', 'BIBLIOTECARI', 'IMPRUMUTURI', 'REZERVARI', 'PENALITATI');
   verifica(v_nr = 0, 'cheile si constrangerile UNIQUE trebuie sa aiba nume explicite');
 
   SELECT COUNT(*) INTO v_nr FROM user_constraints WHERE constraint_type = 'R';
@@ -58,8 +60,9 @@ BEGIN
   refuza('INSERT INTO carti (titlu) VALUES (''Fara domeniu'')', -1400, 'domeniu lipsa');
   refuza('INSERT INTO exemplare (cod_inventar, pk_carte, stare) VALUES (''X'', -1, ''VECHI'')', -2290, 'stare necunoscuta');
   refuza('INSERT INTO autori (nume, an_nastere, an_deces) VALUES (''X'', 1900, 1850)', -2290, 'decesul inaintea nasterii');
+  -- exemplar si cititor existente: triggerul din Lucrarea 12 le citeste inaintea constrangerilor
   refuza('INSERT INTO imprumuturi (pk_exemplar, pk_cititor, data_imprumut, data_scadenta) ' ||
-         'VALUES (-1, -1, DATE ''2026-11-15'', DATE ''2026-11-01'')', -2290, 'scadenta inaintea imprumutului');
+         'VALUES (2, 1, DATE ''2026-11-15'', DATE ''2026-11-01'')', -2290, 'scadenta inaintea imprumutului');
   refuza('INSERT INTO rezervari (pk_carte, pk_cititor, data_rezervare, stare) ' ||
          'VALUES (-1, -1, SYSDATE, ''NOUA'')', -2290, 'stare de rezervare necunoscuta');
   refuza('INSERT INTO penalitati (pk_imprumut, suma, data_emitere) VALUES (-1, 0, SYSDATE)', -2290, 'penalitate de 0 lei');

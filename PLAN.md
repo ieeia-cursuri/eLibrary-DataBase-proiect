@@ -17,7 +17,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrum
 - [x] `etapa-09` – Modificarea datelor și tranzacții
 - [x] `etapa-10` – Vederi, indecși și drepturi de acces
 - [x] `etapa-11` – PL/SQL: blocuri, funcții și proceduri
-- [ ] `etapa-12` – Triggere, pachete și proiectul final
+- [x] `etapa-12` – Triggere, pachete și proiectul final
 - [ ] `etapa-13` – Probleme de sinteză
 
 ## Decizii (2026-12-10)
@@ -35,6 +35,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrum
 11. **SQL\*Plus și comentariile:** în SQL Developer, `...); -- 1` este corect, dar SQL\*Plus nu recunoaște `;` urmat de comentariu pe același rând. Fișierele din îndrumar rămân neschimbate; rulatorul (`tests/sqlplus.sh`) și scriptul de inițializare Docker elimină comentariul de la final de rând înainte de rulare.
 12. **Scripturile lucrărilor (`sql/LNN_*.sql`)** lasă datele de lucru neschimbate: modificările demonstrative se încheie cu `ROLLBACK`, obiectele de experiment se șterg. Obiectele care fac parte din baza finală (vederi, indecși, funcții, proceduri, triggere, pachetul) se creează cu `CREATE OR REPLACE` sau după ștergerea celor existente, ca scriptul să poată fi rulat din nou.
 13. **Echipa vecină (Lucrarea 10):** exemplele cu drepturi de acces au nevoie de al doilea cont, `bib_6403_2` / `Bib6403_2` (`docker/cont-vecin.sql`), creat la prima pornire a containerului și în containerul de test. Fișierele `*_vecin.sql` rulează în acest cont (`tests/sqlplus.sh`) și vin după fișierul echipei în ordinea alfabetică. Erorile intenționate din scripturile lucrărilor și din soluții sunt prinse într-un bloc PL/SQL, ca scriptul să ruleze până la capăt.
+14. **Soluțiile cu DDL (Lucrările 9–12):** în `solutii/sql/LNN_solutii.sql`, înaintea fiecărei comenzi `CREATE`/`DROP`/`ALTER` se anulează modificările de probă (`ROLLBACK`), pentru că DDL-ul ar confirma tranzacția; `COMMIT`-urile din soluții devin `ROLLBACK`. Triggerele din exercițiile 12.3–12.9 se șterg la finalul fișierului de soluții, ca testele să verifice baza în starea din lecție; corpul pachetului `pkg_biblioteca` (proiectul final) rămâne.
 
 ## Corecturi și completări față de îndrumarul original
 
@@ -44,4 +45,5 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrum
 - **Soluția 6.21 (Anexa C):** în îndrumar, aliasul `rol` apare doar în prima ramură a unei reuniuni cu trei ramuri, iar Oracle 21c respinge `ORDER BY ... rol` cu `ORA-00904`. Soluția are aliasul în fiecare ramură și explică eroarea.
 - **Exemplul 10.2.3:** îndrumarul anticipa că, pe 18 cititori, optimizatorul alege citirea completă a tabelei; la rularea noastră planul folosește indexul (`INDEX RANGE SCAN`). Lecția arată planul real și explică ambele variante.
 - **Soluția 10.14 (Anexa C)** conține doar condiția `WHERE`; în `solutii/sql/L10_solutii.sql` apare interogarea completă.
+- **Soluția 12.8 (Anexa C):** triggerul de audit folosea `CASE WHEN UPDATING ...` direct în comanda `INSERT`; predicatul `UPDATING` există doar în PL/SQL, iar triggerul se compila cu `ORA-00920`. Soluția calculează operația într-o variabilă.
 - **Exemplul 9.2.4:** eroarea raportată este pe `FK_REZERVARI_CITITOR` (cititorul are și rezervări), nu pe `FK_IMPRUMUTURI_CITITOR` ca în îndrumar.
