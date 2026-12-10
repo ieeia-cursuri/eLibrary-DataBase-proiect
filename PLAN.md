@@ -12,7 +12,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este „Despre acest îndrum
 - [x] `etapa-04` – Popularea bazei de date: `sql/lab_Anexa_B_date.sql`
 - [x] `etapa-05` – Interogări pe o singură tabelă
 - [x] `etapa-06` – Joncțiuni
-- [ ] `etapa-07` – Gruparea datelor și rapoarte statistice
+- [x] `etapa-07` – Gruparea datelor și rapoarte statistice
 - [ ] `etapa-08` – Subinterogări, expresii WITH și funcții analitice
 - [ ] `etapa-09` – Modificarea datelor și tranzacții
 - [ ] `etapa-10` – Vederi, indecși și drepturi de acces
