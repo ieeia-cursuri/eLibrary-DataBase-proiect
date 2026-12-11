@@ -2,7 +2,7 @@
 
 ## 0.1 Obiectivul etapei
 
-Afli ce construim în cele 12 lucrări: baza de date **BIBLIOTECA** a unei biblioteci universitare, în Oracle Database 21c Express Edition. Afli cum este organizată o lucrare și cum folosești repository-ul de pe GitHub: cum alegi o etapă, cum o descarci și cum rulezi testele ei.
+Afli ce construim în cele 12 lucrări: baza de date **BIBLIOTECA** a unei biblioteci universitare, în Oracle Database 21c Express Edition. Afli cum este organizată o lucrare și cum folosești repository-ul de pe GitHub: cum alegi o etapă, cum o descarci și cum rulezi testele ei. Afli și cum lucrezi pe o ramură proprie, cum îți salvezi munca (pe calculator și pe GitHub) și cum o compari cu soluția.
 
 ## 0.2 Ce trebuie să știi dinainte
 
@@ -160,6 +160,8 @@ git switch -c incercarea-mea etapa-04   # pornesti de la sfarsitul lucrarii 4
 git diff etapa-05 -- sql/                # compari cu solutia
 ```
 
+Dacă folosești Git pentru prima dată, secțiunea următoare, 0.7, explică pe larg acești pași și cum îți salvezi munca.
+
 ### Rezultat
 
 ```powershell
@@ -172,7 +174,290 @@ etapa-01
 ...
 ```
 
-## 0.7 Testele automate
+## 0.7 Cum lucrezi cu etapele și cum îți salvezi munca
+
+Dacă folosești Git pentru prima dată, citește această secțiune înainte de Lucrarea 1. Ea răspunde la trei întrebări: cum ajungi la proiectul unei etape, cum scrii propriile rezolvări fără să le pierzi și cum le compari cu soluția.
+
+### Fără Git: citești, descarci, compari
+
+Poți urma îndrumarul și fără să scrii nicio comandă Git:
+
+- **Lecțiile** se citesc direct pe GitHub, în folderul `docs/` al repository-ului [ieeia-cursuri/eLibrary-DataBase-proiect](https://github.com/ieeia-cursuri/eLibrary-DataBase-proiect), sau pe site-ul îndrumarului, https://ieeia-cursuri.github.io/eLibrary-DataBase-proiect/.
+- **Proiectul unei etape** se descarcă din pagina **Releases** a repository-ului: alegi etapa (de exemplu `etapa-05`), apoi **Source code (zip)**. În aceeași pagină găsești și documentul Word al îndrumarului, așa cum era la acea etapă.
+- **Diferențele dintre două etape** se văd în browser. De exemplu, tot ce s-a schimbat de la Lucrarea 4 la Lucrarea 5: https://github.com/ieeia-cursuri/eLibrary-DataBase-proiect/compare/etapa-04...etapa-05. Schimbă numerele din adresă pentru alte etape.
+- **Pentru rulare** ai nevoie de Oracle SQL Developer și de un server Oracle XE: instalat pe Windows sau pornit în Docker Desktop cu `docker compose up -d` (secțiunea 0.5 și Lucrarea 1). Testele automate cer Docker Desktop.
+
+Când vrei să rezolvi singur lucrările, Git devine util: îți păstrează fiecare variantă și îți arată exact prin ce diferă rezolvarea ta de soluție.
+
+### Patru noțiuni: commit, tag, ramură, HEAD
+
+#### Teorie
+
+- **Commit** – o „fotografie” a tuturor fișierelor proiectului la un moment dat, cu un mesaj care spune ce s-a schimbat. Commit-urile se înșiră unul după altul și formează **istoricul**. Fiecare are un cod unic, de exemplu `c8c477d`.
+- **Tag** (etichetă) – un **semn de carte fix**, pus pe un commit. `etapa-05` arată mereu același commit: proiectul de la sfârșitul Lucrării 5. Tag-urile îndrumarului nu se mută niciodată.
+- **Ramură** (*branch*) – un **semn de carte care avansează**. Când faci un commit pe o ramură, ramura se mută singură pe commit-ul nou. Ramura principală a proiectului se numește `main` și conține ultima versiune.
+- **HEAD** – înseamnă **„tu ești aici”**: commit-ul ale cărui fișiere le vezi acum în folder. De obicei, HEAD arată spre o ramură și, prin ea, spre ultimul ei commit.
+
+#### În proiect
+
+Istoricul proiectului, simplificat. Fiecare `o` este un commit:
+
+```text
+  etapa-00   etapa-03   etapa-04   etapa-05          etapa-13
+     |          |          |          |                 |
+     o-- ... ---o----------o----------o---- ... --------o  <- main  <- HEAD
+```
+
+Fiecare tag arată spre commit-ul de la sfârșitul unei lucrări. `main` arată spre ultimul commit. După `git clone`, HEAD arată spre `main`, deci în folder vezi ultima versiune a proiectului.
+
+#### Rezultat
+
+`git log --oneline --decorate` afișează istoricul, cu tag-urile și ramurile fiecărui commit. De exemplu:
+
+```text
+c8c477d (tag: etapa-04) Etapa 4: Popularea bazei de date
+902b120 (tag: etapa-03) Etapa 3: Crearea tabelelor și a constrângerilor
+```
+
+### Starea „detached HEAD” și ramura proprie
+
+#### Teorie
+
+`git switch --detach etapa-04` (sau varianta mai veche, `git checkout etapa-04`) mută HEAD pe commit-ul etichetat `etapa-04`, iar fișierele din folder devin cele de la sfârșitul Lucrării 4. Un tag nu avansează, deci HEAD nu mai stă pe o ramură, ci direct pe un commit. Git numește această stare **detached HEAD** („HEAD desprins”):
+
+```text
+  etapa-00   etapa-03   etapa-04   etapa-05          etapa-13
+     |          |          |          |                 |
+     o-- ... ---o----------o----------o---- ... --------o  <- main
+                           ^
+                          HEAD
+```
+
+Ca să privești proiectul unei etape, starea aceasta e perfectă. Problema apare dacă scrii rezolvări și faci commit-uri în ea. Commit-urile noi (`A`, `B`) pornesc din `etapa-04`, dar **nicio ramură nu le ține minte**: doar HEAD arată spre ele.
+
+```text
+                       etapa-04
+                           |
+     o-- ... ---o----------o----------o---- ... --------o  <- main
+                            \
+                             A----B  <- HEAD  (nicio ramură nu le ține minte)
+```
+
+După `git switch main`, HEAD pleacă spre `main`, iar `A` și `B` rămân fără niciun nume. Nu le mai vezi în `git log`, iar Git le șterge singur după o vreme. Git te avertizează, dar avertismentul se trece ușor cu vederea.
+
+#### În proiect
+
+Soluția este să creezi o ramură proprie chiar de la început, într-un singur pas:
+
+```powershell
+git switch -c incercarea-mea etapa-04
+```
+
+`switch -c` (*create*) creează ramura `incercarea-mea` pe commit-ul `etapa-04` și te mută pe ea. Fișierele din folder sunt cele de la sfârșitul Lucrării 4, ca după `--detach`, dar acum lucrezi pe o ramură. Fiecare commit nou o face să avanseze:
+
+```text
+                       etapa-04
+                           |
+     o-- ... ---o----------o----------o---- ... --------o  <- main
+                            \
+                             A----B  <- incercarea-mea  <- HEAD
+```
+
+> [!TIP]
+> **Sfat: Tag-ul e pentru privit, ramura e pentru lucrat**
+>
+> Ca să citești sau să rulezi proiectul unei etape, `git switch --detach etapa-NN` este suficient. Ca să scrii propriile rezolvări, pornește întotdeauna o ramură: `git switch -c incercarea-mea etapa-NN`.
+
+#### Rezultat
+
+`git switch --detach etapa-04` afișează doar commit-ul pe care ai ajuns:
+
+```text
+HEAD is now at c8c477d Etapa 4: Popularea bazei de date
+```
+
+`git checkout etapa-04` ajunge în aceeași stare, dar afișează și un mesaj lung (Git 2.51), în care Git însuși recomandă `git switch -c`:
+
+```text
+Note: switching to 'etapa-04'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+...
+HEAD is now at c8c477d Etapa 4: Popularea bazei de date
+```
+
+Avertismentul care apare dacă ai făcut totuși un commit în starea *detached HEAD* și pleci spre `main`:
+
+```text
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  c832b5d Incercarea mea
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> c832b5d
+```
+
+Dacă vezi acest mesaj, munca nu e încă pierdută: rulează imediat comanda propusă, cu un nume de ramură (`git branch salvare c832b5d`, cu codul din mesajul tău). Iar cu ramura creată de la început:
+
+```text
+PS> git switch -c incercarea-mea etapa-04
+Switched to a new branch 'incercarea-mea'
+```
+
+### Cum îți salvezi munca: trei niveluri
+
+#### Teorie
+
+Munca ta poate fi salvată în trei locuri, fiecare mai sigur decât cel dinainte:
+
+| Nivel | Ce faci | Unde ajunge munca | Te apără de |
+|---|---|---|---|
+| 1. Fișierul | **Ctrl+S** în SQL Developer sau în editor | pe disc | închiderea editorului |
+| 2. Istoricul local | `git add` + `git commit` | în istoricul Git din folderul proiectului | o modificare greșită: te întorci la orice commit |
+| 3. Copia online | `git push` | pe GitHub, în contul tău | pierderea sau schimbarea calculatorului |
+
+#### În proiect
+
+**Nivelul 2: commit-ul.** Trei comenzi, pe ramura ta:
+
+```powershell
+git status
+git add .
+git commit -m "Lucrarea 5: primele exemple si exercitiile 5.1-5.3"
+```
+
+- `git status` arată ce s-a schimbat de la ultimul commit: fișierele modificate și fișierele noi (*untracked*, pe care Git nu le urmărește încă).
+- `git add .` pregătește toate schimbările din folderul curent (punctul) pentru commit.
+- `git commit -m "..."` face „fotografia”, cu un mesaj scurt despre ce ai lucrat.
+
+În exemplul de mai jos, pornit de la `etapa-04`, ai reprodus primele exemple ghidate ale Lucrării 5 în `sql/L05_select.sql` și ai rezolvat exercițiile 5.1–5.3 în `solutii/sql/L05_solutii.sql`. Sunt aceleași nume ca în repository, ca să le poți compara direct cu soluția.
+
+> [!TIP]
+> **Sfat: Commit-uri dese, ca niște puncte de salvare**
+>
+> De fiecare dată când ceva merge (o interogare dă rezultatul corect, un exercițiu e gata), fă un commit. Dacă după aceea strici ceva, te întorci la ultimul punct bun.
+
+**Nivelul 3: copia online.** Repository-ul îndrumarului se poate doar citi: **nu poți face `git push` în el**. Îți faci deci propria copie pe GitHub, numită **fork**:
+
+1. Intră în contul tău de GitHub și deschide https://github.com/ieeia-cursuri/eLibrary-DataBase-proiect.
+2. Apasă **Fork** (sus, în dreapta), apoi **Create fork**. Pe GitHub apare repository-ul `numele-tau/eLibrary-DataBase-proiect`, unde `numele-tau` este numele contului tău. Un fork al unui repository public este și el public.
+3. În folderul proiectului de pe calculator, adaugă copia ta ca a doua adresă (*remote*), cu numele `al-meu`, apoi trimite ramura:
+
+```powershell
+git remote add al-meu https://github.com/numele-tau/eLibrary-DataBase-proiect.git
+git push -u al-meu incercarea-mea
+```
+
+`origin` rămâne adresa îndrumarului, de unde primești etapele. `al-meu` este adresa ta, unde îți salvezi munca. `-u` (*upstream*) ține minte legătura dintre ramura `incercarea-mea` și copia ei online. După aceea, un simplu `git push` e suficient. La primul push, Git îți cere să te autentifici pe GitHub, într-o fereastră a browserului.
+
+**Rutina zilnică**, după ce ai lucrat:
+
+```powershell
+git add .
+git commit -m "ce am lucrat azi"
+git push
+```
+
+#### Rezultat
+
+`git status` după ce ai creat cele două fișiere:
+
+```text
+On branch incercarea-mea
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	solutii/sql/L05_solutii.sql
+	sql/L05_select.sql
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+Commit-ul:
+
+```text
+[incercarea-mea e79d69a] Lucrarea 5: primele exemple si exercitiile 5.1-5.3
+ 2 files changed, 34 insertions(+)
+ create mode 100644 solutii/sql/L05_solutii.sql
+ create mode 100644 sql/L05_select.sql
+```
+
+La primul `git push -u al-meu incercarea-mea`, ultimul rând confirmă legătura: `branch 'incercarea-mea' set up to track 'al-meu/incercarea-mea'.`
+
+### Compară-ți rezolvarea cu soluția
+
+#### În proiect
+
+Ai pornit de la `etapa-04` și ai rezolvat singur Lucrarea 5. Soluția este tag-ul `etapa-05`: exemplele ghidate în `sql/L05_select.sql`, soluțiile exercițiilor în `solutii/05-interogari-o-tabela.md` (cu explicații) și în `solutii/sql/L05_solutii.sql`.
+
+```powershell
+git diff --stat etapa-05 -- sql/ solutii/sql/
+git diff etapa-05 -- solutii/sql/L05_solutii.sql
+```
+
+- `git diff etapa-05` arată, rând cu rând, prin ce diferă fișierele tale de soluția Lucrării 5. Rândurile cu `-` sunt în soluție și lipsesc la tine; rândurile cu `+` sunt la tine și nu sunt în soluție. Ieșirea lungă se parcurge cu săgețile; ieși cu tasta `q`.
+- Diferă și lecțiile, testele și documentul Word, pentru că ele vin odată cu etapa. Ca să vezi doar scripturile, pune după `--` folderele sau fișierele care te interesează. `--stat` afișează doar lista fișierelor și numărul de rânduri diferite.
+
+Ca să te muți între versiuni, schimbi ramura:
+
+```powershell
+git switch main
+git switch incercarea-mea
+```
+
+`git switch main` aduce în folder ultima versiune a îndrumarului, iar `git switch incercarea-mea` te întoarce la munca ta. Fă întâi commit: cu modificări nesalvate în Git, schimbarea ramurii se oprește cu eroarea `Your local changes to the following files would be overwritten by checkout`.
+
+#### Rezultat
+
+`git diff --stat etapa-05 -- sql/ solutii/sql/`, după ce ai rezolvat doar începutul lucrării:
+
+```text
+ solutii/sql/L05_solutii.sql | 101 +-------------------------------------------
+ sql/L05_select.sql          |  28 ------------
+ 2 files changed, 1 insertion(+), 128 deletions(-)
+```
+
+Începutul lui `git diff etapa-05 -- solutii/sql/L05_solutii.sql`:
+
+```text
+@@ -7,106 +7,7 @@
+ SELECT denumire, oras FROM edituri ORDER BY denumire;
+ 
+ -- 5.2
+-SELECT titlu, an_aparitie FROM carti WHERE limba = 'engleză' ORDER BY titlu;
++SELECT titlu, an_aparitie FROM carti WHERE limba = 'engleză';
+ 
+ -- 5.3
+ SELECT titlu, an_aparitie FROM carti WHERE an_aparitie BETWEEN 1900 AND 1950 ORDER BY an_aparitie;
+-
+--- 5.4
+-SELECT nume, prenume FROM autori WHERE tara = 'România' ORDER BY nume, prenume;
+```
+
+Exercițiile 5.1 și 5.3 sunt identice cu soluția. La 5.2, soluția ordonează titlurile (`ORDER BY titlu`), iar rezolvarea ta nu. Rândurile cu `-` de la 5.4 încolo sunt exercițiile pe care nu le-ai rezolvat încă. Nu uita: o rezolvare diferită poate fi la fel de corectă; verific-o rulând-o în SQL Developer.
+
+### Varianta fără linie de comandă
+
+Aceiași pași se pot face și cu butoane:
+
+- **GitHub Desktop** (https://desktop.github.com): *Clone repository*, *Current branch → New branch*, *Commit to incercarea-mea*, apoi *Publish branch* (prima dată) și *Push*. Pentru copia online ai nevoie tot de un fork: dacă nu ai voie să scrii în repository-ul îndrumarului, GitHub Desktop îți propune singur să-l faci.
+- **Panoul Source Control din VS Code** (iconița cu ramificații din bara din stânga), dacă deschizi folderul proiectului în VS Code: lista fișierelor modificate, butonul **+** (echivalentul lui `git add`), câmpul pentru mesaj și butonul **Commit**, apoi **Publish Branch** prima dată (alegi remote-ul `al-meu`) și **Sync Changes** după aceea (trimite commit-urile noi, ca `git push`). Numele ramurii apare în colțul din stânga jos; un clic pe el te lasă să creezi o ramură sau să schimbi ramura.
+
+> [!NOTE]
+> **Observație: Unde rulezi comenzile git**
+>
+> Pe Windows, comenzile `git` din această secțiune merg la fel în PowerShell și în **Git Bash**, terminalul instalat odată cu Git (clic dreapta în folder → *Open Git Bash here*). Restul comenzilor din îndrumar sunt scrise pentru PowerShell.
+
+## 0.8 Testele automate
 
 ### Teorie
 
@@ -224,7 +509,7 @@ Prima rulare descarcă imaginea Oracle XE (aproximativ 2,5 GB) și durează cât
 >
 > Creați pe calculator un folder pentru laborator și salvați fiecare lucrare într-un fișier separat (`L05_select.sql`, `L06_join.sql`…). Scrieți înaintea fiecărui exercițiu un comentariu cu numărul lui (`-- 5.12`). La final veți avea o colecție completă de exemple, foarte utilă la recapitulare. Repository-ul folosește aceleași nume: `sql/L05_select.sql` conține exemplele ghidate ale Lucrării 5.
 
-## 0.8 Documentul Word
+## 0.9 Documentul Word
 
 ### Teorie
 
@@ -249,7 +534,7 @@ Generat word/eLibrary-DataBase-proiect.docx (etapa-00) din 1 fisiere.
 
 Cuprinsul se actualizează la deschiderea documentului: Word întreabă dacă actualizează câmpurile; răspunde *Yes*.
 
-## 0.9 Testează
+## 0.10 Testează
 
 1. Pornește Docker Desktop.
 2. Din folderul proiectului, rulează testele:
@@ -260,13 +545,13 @@ Cuprinsul se actualizează la deschiderea documentului: Word întreabă dacă ac
 
 3. Rezultatul așteptat se termină cu `TOATE TESTELE AU TRECUT.`
 
-## 0.10 Lucrează singur
+## 0.11 Lucrează singur
 
 1. Creează-ți un cont GitHub, dacă nu ai unul, și deschide pagina organizației [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri).
 2. Descarcă etapa `etapa-00` (cu Git sau ca zip) și rulează testele.
 3. Citește tabelul cu cele douăsprezece tabele de mai sus și notează, pentru fiecare, ce informații crezi că păstrează. Vei compara notițele cu schema din Lucrarea 2.
 
-## 0.11 Ce s-a schimbat
+## 0.12 Ce s-a schimbat
 
 Etapa 0 este punctul de plecare:
 - această lecție, `README.md`, `PLAN.md`;
