@@ -14,6 +14,8 @@ Fiecare lucrare are o etapă, adică un tag `etapa-NN`. Un tag conține proiectu
 Aplicația desktop care folosește această bază de date: [eLibrary-Aplicatie-proiect](https://github.com/ieeia-cursuri/eLibrary-Aplicatie-proiect).
 Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 
+📖 **Citește cursul online:** [ieeia-cursuri.github.io/eLibrary-DataBase-proiect](https://ieeia-cursuri.github.io/eLibrary-DataBase-proiect/) (lecțiile și soluțiile, cu căutare).
+
 ## Cuprinsul etapelor
 
 | Etapa | Lucrarea | Lecția | Stare |
@@ -76,6 +78,17 @@ powershell -ExecutionPolicy Bypass -File scripts/genereaza-word.ps1
 ```
 
 Rezultatul este `word/eLibrary-DataBase-proiect.docx`, cu stilurile modelului din `model/`. Nu se editează de mână.
+
+## Site-ul cursului
+
+Lecțiile și soluțiile se pot citi și ca site: **[ieeia-cursuri.github.io/eLibrary-DataBase-proiect](https://ieeia-cursuri.github.io/eLibrary-DataBase-proiect/)**. Site-ul are meniu cu lucrările, căutare și, sub titlul fiecărei lecții, butoanele etapei: codul (zip), documentul Word, fișierele de pe GitHub, diferențele față de etapa anterioară și soluțiile. Arată conținutul ultimei etape (`main`); codul unei etape anume îl iei de la tag-ul ei.
+
+Site-ul se reconstruiește automat la fiecare push pe `main` (`.github/workflows/site.yml`), cu [MkDocs](https://www.mkdocs.org/) și tema Material, din aceleași fișiere `docs/*.md` și `solutii/` ca documentul Word. Ca să-l vezi local înainte de publicare (opțional, cere Python 3):
+
+```powershell
+pip install -r scripts/site-requirements.txt
+mkdocs serve        # apoi deschizi http://127.0.0.1:8000/eLibrary-DataBase-proiect/
+```
 
 ## Probleme frecvente
 
